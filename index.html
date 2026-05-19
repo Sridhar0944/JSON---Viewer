@@ -1,0 +1,306 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>JSON VIEWER</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    </head>
+    <body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>JSON Viewer </h1>
+
+        <div class="header-features">
+            <!-- <button style="background-color: rgb(240, 174, 53);" id="signIn">Sign In</a></button> -->
+            <button id="SettingBox"><i class="fa fa-gear"></i> Settings</button>
+            <div id="settingsDropdown" class="settings-features">
+                <p><i class="fa-solid fa-circle-half-stroke"></i>     Browser Default</p>
+                <p data-mode="light"><i class="fa-regular fa-moon"></i>   Light</p>
+                <p> <i class="fa-solid fa-moon"></i>   Dark</p>
+                <h5>Theme Color</h5>
+                <p data-color="green">Green</p>
+                <p>Blue</p>
+                <p>Red</p>
+                <p>Configure editor</p>
+            </div>
+            <!-- <button id="helpBtn">Help   <i class="fa-solid fa-sort-down"></i></button>
+            <div class="helpFeatures">
+                <p id="one"><a href="https://jsoneditoronline.org/#/news?right=local.nakuca&left=local.jajivo" style="text-decoration: none; color: white;">News</a></p>
+                <p><a href="https://jsoneditoronline.org/docs/" style="text-decoration: none; color: white;">Docs</a></p>
+                <p>Knowledge Base</p>
+                <p id="pricing">Pricing</p>
+                <p>Remove Ads</p>
+                <p>FAQ</p>
+                <p>About</p>
+                <p>Feedback</p>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+                <!-- LEFT PANEL -->
+        <div class="left">
+            <div class="title-bar">
+                <h2 id="left-fileName">New Document </h2>  
+                <i class="fa-solid fa-pen-to-square" id="edit-icon"></i>
+            </div>
+            <div class="file-actions">
+                    <i class="fa fa-file" id="newLeft" title="New File"></i>
+                    <i class="fa fa-folder-open" id="fileBtn" title="Folder Open"></i><input type="file" id="fileInput" accept=".json" style="display: none;">
+                    <i class="fa fa-save" id="saveBtn" title="Save"></i>
+                    <i class="fa fa-copy" id="copyBtn" title="Copy"></i>
+                    <i class="fa-solid fa-up-right-and-down-left-from-center" id="expand" title="Expand"></i>
+            </div>
+            <div class="toolbar">
+                <div class="tool-group modes">
+                    <button class="active" id="textMode">text</button>
+                    <button id="lefttreemode">tree</button>
+                    <button id="tableLeft">table</button>
+                </div>
+
+                <div class="tool-group">
+                    <i class="fa fa-align-left" id="leftAlign" title="Format JSON: add proper idendation and new line"></i>
+                    <i class="fa fa-indent" id="lists" title="Small Format JSON: formatted in a human-readable"></i>|
+                    <i class="fa fa-sort-amount-down" id="leftSort" title="Sort"></i>
+                    <i class="fa fa-filter" id="leftFilterIcon" title="Filter"></i>
+                    <i class="fa fa-search" id="searchIcon" title="Search"></i>
+                </div>
+            </div>
+            <div class="undo">
+                    <i class="fa-solid fa-rotate-left" id="undoBtn"></i>
+                    <i class="fa-solid fa-rotate-right" id="redoBtn"></i>
+                </div>
+            <div class="search-boxs" style="display: none;">
+                <input type="text" id="search-box" placeholder="Find">
+                <button id="nextbtn">Next</button>
+                <button class="inputCancel">Cancel</button>
+            </div>
+            <div class="leftFilter" style="display: none;">
+                <input type="text" id="filterInput" placeholder="Enter the Query">
+                <button id="leftbtn">filter</button>
+                <button class="inputCancel">Cancel</button>
+            </div>
+    <textarea id="input">
+
+    {
+    "array": [1,2,3],
+    "boolean": true,
+    "color": "gold",
+    "null": null,
+    "number": 123,
+    "object": {"a":"b","c":"d"},
+    "string": "Hello World"
+    }
+    </textarea>
+    <div class="table-buttons">
+        <button id="editTable">Edit</button>
+        <button id="extractTable">Extract</button>
+    </div>
+        </div>
+
+        <!-- CENTER BUTTONS -->
+        <div class="buttons">
+            <h3>Transform</h3>
+            <button id="leftArrow"><i class="fa-solid fa-angle-left"></i></button>
+            <button id="rightArrow"><i class="fa-solid fa-angle-right"></i></button>
+            <h3>Copy</h3>
+            <button id="copyLeft"><i class="fa-solid fa-angle-left"></i></button>
+            <button id="copyRight"><i class="fa-solid fa-angle-right"></i></button>
+            <h3>Different</h3>
+            <div style="margin-top:20px;margin-right:15%;">
+            <button id="compare"><input type="checkbox" id="checkbox">Compare</button>
+            <p id="compareResult"></p>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right">
+            <div class="title-bar">
+                <h2 id="rightFIleName">New Document</h2>
+                <i class="fa-solid fa-pen-to-square" id="rightEditIcon"></i>
+            </div>
+            <div class="file-actions">
+                    <i class="fa fa-file" id="newRight" title="New File" ></i>
+                    <i class="fa fa-folder-open" id="rightFileBtn" title="Folder Open" ></i><input type="file" id="rightFileInput" accept=".json" style="display: none;">
+                    <i class="fa fa-save" id="rightSaveBtn" title="Save"></i>
+                    <i class="fa fa-copy" id="copyBtnRight" title="Copy"></i>
+                    <i class="fa-solid fa-up-right-and-down-left-from-center" id="expandRight" title="Expand"></i>
+            </div>
+            <div class="toolbar">
+                <div class="tool-group modes">
+                    <button class="active" id="rightText" >text</button>
+                    <button id="treeMode">tree</button>
+                    <button>table</button>
+                    <button id="editTableRight" style="display: none;"></button>
+                    <button id="extractTableRight" style="display: none;"></button>
+                </div>
+
+                <div class="tool-group">
+                    <i class="fa fa-align-left" id="rightAlign"title="Format JSON: add proper idendation and new line"></i>
+                    <i class="fa fa-indent" id="rightIndent" title="Small Format JSON: formatted in a human-readable"></i>|
+                    <i class="fa fa-sort-amount-down" id="rightSort" title="Sort"></i>
+                    <i class="fa fa-filter" id="rightFilterIcon" title="Filter"></i>
+                    <i class="fa fa-search" id="rightSearch" title="Search"></i>
+                </div>
+            </div>
+            <div class="undo">
+                    <i class="fa-solid fa-rotate-left" id="undo"></i>
+                    <i class="fa-solid fa-rotate-right" id="redo"></i>
+                </div>
+                <div class="right-search-boxs" style="display: none;">
+                    <input type="text" id="right-search-box" placeholder="Find">
+                    <button id="right-nextbtn">Next</button>
+                    <button class="inputCancel">Cancel</button>
+                </div>
+                <div class="rightFilter" style="display: none;">
+                <input type="text" id="RightfilterInput" placeholder="Enter the Query">
+                <button id="rightbtn">filter</button>
+                <button class="inputCancel">Cancel</button>
+            </div>
+    <textarea id="result"></textarea>
+        </div>
+    <div id="toast"></div>
+    </div>
+    <div class="config-box" id="configBox">
+        <h2>Configure Box</h2>
+        <h3>font Size</h3>
+        <input type="number" id="fontSizeInput" value="14">
+        <h3>Indention</h3>
+        <label>
+            <input type="radio" name="indentType" value="spaces" checked> Spaces
+        </label>
+        <label>
+            <input type="radio" name="indentType" value="tabs" >Tabs
+        </label>
+        <br><br>
+        <label>Name of Spaces</label>
+        <input type="number" id="indentSize" value="2">
+        <br><br>
+        <label>Max Line Length</label>
+        <input type="number" id="maxlength" value="80">
+        <h3>Escape</h3>
+        <label>
+            <input type="checkbox" id="escapeNewline">Escape \n and \t
+        </label>
+        <br>
+        <label>
+            <input type="checkbox" id="escapeUnicode">Escape Unicode
+        </label>
+        <h3>Table View</h3>
+        <label>
+            <input type="checkbox" id="flatten">Flatten nested objects
+        </label>
+        <br><br>
+        <button id="applyConfig">Apply</button>
+        <button id="closeConfig">Close</button>
+        <h3>Preview</h3>
+        <pre id="previewBox"></pre>
+    </div>
+    <!-- SIGNUP -->
+  <!-- <div class="Signup-box">
+    <h3>Signup</h3>
+    <p>If you don't have an account</p>
+    <button><a href="signin.html"style="text-decoration: none;color: white;">Sign up for free</a></button>
+    <p>If you do have an account</p>
+    <button><a href="signup.html" style="text-decoration: none;color: white;">Sign in</a></button>
+    <button id="cancel">Cancel</button>
+  </div> -->
+<!-- Rename Panel -->
+ <div class="rename-box">
+    <div class="rename-header">
+    <h3>Document Property</h3>
+    </div>
+    <div class="rename-details">
+    <h4>Name</h4>
+    <input id="rename-input">
+    <button id="renameBtn">Rename</button>
+    </div>
+    <div class="confirm-btns">
+        <button>Delete document</button>
+        <button id="rename-close">Close</button>
+    </div>
+ </div>
+ <!-- Right rename -->
+ <div class="rename-box1">
+    <div class="rename-header">
+    <h3>Document Property</h3>
+    </div>
+    <div class="rename-details">
+    <h4>Name</h4>
+    <input id="right-rename-input">
+    <button id="rightRenameBtn">Rename</button>
+    </div>
+    <div class="confirm-btns">
+        <button>Delete document</button>
+        <button id="right-rename-close">Close</button>
+    </div>
+ </div>
+
+<div class="pricing-panel" id="pricingPanel">
+    <h1>Pricing Plans</h1>
+
+    <div class="procing-cards">
+        <div class="card free">
+            <h2>FREE</h2>
+            <p>$0/month</p>
+            <button><a href="signup.html" style="text-decoration: none;">Subscribe</button></a>
+        </div>
+
+        <div class="card adfree">
+            <h2>AD-FREE</h2>
+            <p></p>
+            <p id="free-mon">$2/month</p>
+            <p id="adPrice"></p>
+            <button><a href="signup.html" style="text-decoration: none;">Subscribe</button></a><br><br>
+            <select id="adSelect">
+                <option>Month</option>
+                <option>Quarterly</option>
+                <option>Annual</option>
+            </select>
+        </div>
+
+        <div class="card dev">
+            <h2>DEVELOPER</h2>
+            <p></p>
+            <p id="dev-mon">$5/month</p>
+            <p id="devPrice"></p>
+           <button><a href="signup.html" style="text-decoration: none;">Subscribe</button></a><br><br>
+            <select id="devSelect">
+                <option>Month</option>
+                <option>Quarterly</option>
+                <option>Annual</option>
+            </select>
+        </div>
+    </div>
+    <br><br>
+    <h1>Testmonial</h1>
+    <p>Users of JSON Editor Online are overwhelmingly positive about the tool, a survey amongst more than 6000 users found. This is what they say about it:</p>
+    <div class="box">
+        <div class="one">
+            I use it daily! So easy to format, share, and explore JSON payloads.
+        </div>
+        <div class="one">
+            It's best online JSON editor IMHO, I use it daily and very much like diff comparison, switching between text and tree look, export/import and other features.
+        </div>
+        <div class="one">
+            It gives us a great platform to compare JSON and format it. Eases day to day tasks for IT professionals.
+        </div>
+    </div>
+    <button id="backfromPricing">Back</button>
+</div>
+    <script src="script.js"></script>
+
+    </body>
+    </html>
